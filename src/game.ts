@@ -60,9 +60,6 @@ export class GameScene extends Phaser.Scene implements Arena {
   private pickups: ShmupPowerUp[] = [];
   private sector = -1;
   private sectorStart = 0;
-  private enemy1;
-  private enemy2;
-  private enemy3;
   private boss: ShmupBoss | null = null;
   private bossDueAt = 0;
   private victoryAt = 0;
@@ -449,7 +446,7 @@ export class GameScene extends Phaser.Scene implements Arena {
   //waves data needed by createWave() calls
 
   private updateProgression(): void {
-    const waveS1: Wave = {
+    const waveS1_1: Wave = {
       tick: 60,
       kind: "drone",
       shape: "line",
@@ -457,23 +454,23 @@ export class GameScene extends Phaser.Scene implements Arena {
       center: 240,
       spread: 64,
     };
-    const waveS2: Wave = {
-      tick: 360 + Math.abs(i - 2) * 10,
+    const waveS1_2: Wave = {
+      tick: 360,
       kind: "drone",
       shape: "vee",
       count: 5,
       center: 168,
       spread: 44,
     };
-    const waveS3: Wave = {
-      tick: 660 + Math.abs(i - 2) * 10,
+    const waveS1_3: Wave = {
+      tick: 660,
       kind: "drone",
       shape: "vee",
       count: 5,
       center: 312,
-      spread: 312,
+      spread: 44,
     };
-    const waveS4: Wave = {
+    const waveS1_4: Wave = {
       tick: 960,
       kind: "drone",
       shape: "line",
@@ -481,794 +478,335 @@ export class GameScene extends Phaser.Scene implements Arena {
       center: 240,
       spread: 64,
     };
-    const waveS5: Wave = {
-      tick: 1200 + i * 24,
+    const waveS1_5: Wave = {
+      tick: 1200,
       kind: "drone",
       shape: "column",
       count: 4,
       center: 120,
       spread: 0,
     };
+    const waveS1_6: Wave = {
+      tick: 1260,
+      kind: "drone",
+      shape: "column",
+      count: 4,
+      center: 360,
+      spread: 0,
+    };
+    const waveS2_1: Wave = {
+      tick: 60,
+      kind: "drone",
+      shape: "vee",
+      count: 6,
+      center: 240,
+      spread: 44,
+    };
+    const waveS2_2: Wave = {
+      tick: 300,
+      kind: "dart",
+      shape: "line",
+      count: 4,
+      center: 240,
+      spread: 64,
+    };
+    const waveS2_3: Wave = {
+      tick: 600,
+      kind: "dart",
+      shape: "column",
+      count: 5,
+      center: 144,
+      spread: 0,
+    };
+    const waveS2_4: Wave = {
+      tick: 720,
+      kind: "dart",
+      shape: "column",
+      count: 5,
+      center: 336,
+      spread: 0,
+    };
+    const waveS2_5: Wave = {
+      tick: 1020,
+      kind: "drone",
+      shape: "line",
+      count: 7,
+      center: 240,
+      spread: 64,
+    };
+    const waveS2_6: Wave = {
+      tick: 1140,
+      kind: "dart",
+      shape: "vee",
+      count: 5,
+      center: 240,
+      spread: 44,
+    };
+    const waveS2_7: Wave = {
+      tick: 1440,
+      kind: "dart",
+      shape: "line",
+      count: 6,
+      center: 240,
+      spread: 64,
+    };
+    const waveS3_1: Wave = {
+      tick: 60,
+      kind: "turret",
+      shape: "line",
+      count: 1,
+      center: 240,
+      spread: 64,
+    };
+    const waveS3_2: Wave = {
+      tick: 240,
+      kind: "drone",
+      shape: "vee",
+      count: 6,
+      center: 240,
+      spread: 44,
+    };
+    const waveS3_3: Wave = {
+      tick: 540,
+      kind: "turret",
+      shape: "line",
+      count: 2,
+      center: 240,
+      spread: 64,
+    };
+    const waveS3_4: Wave = {
+      tick: 840,
+      kind: "dart",
+      shape: "column",
+      count: 6,
+      center: 240,
+      spread: 0,
+    };
+    const waveS3_5: Wave = {
+      tick: 1080,
+      kind: "turret",
+      shape: "line",
+      count: 2,
+      center: 240,
+      spread: 64,
+    };
+    const waveS3_6: Wave = {
+      tick: 1140,
+      kind: "drone",
+      shape: "line",
+      count: 6,
+      center: 240,
+      spread: 64,
+    };
+    const waveS3_7: Wave = {
+      tick: 1500,
+      kind: "turret",
+      shape: "line",
+      count: 3,
+      center: 240,
+      spread: 64,
+    };
+    const waveS4_1: Wave = {
+      tick: 60,
+      kind: "lancer",
+      shape: "pincer",
+      count: 4,
+      center: -30,
+      spread: 510,
+    };
+    const waveS4_2: Wave = {
+      tick: 360,
+      kind: "dart",
+      shape: "vee",
+      count: 6,
+      center: 240,
+      spread: 44,
+    };
+    const waveS4_3: Wave = {
+      tick: 600,
+      kind: "lancer",
+      shape: "pincer",
+      count: 6,
+      center: -30,
+      spread: 510,
+    };
+    const waveS4_4: Wave = {
+      tick: 780,
+      kind: "turret",
+      shape: "line",
+      count: 2,
+      center: 240,
+      spread: 64,
+    };
+    const waveS4_5: Wave = {
+      tick: 1140,
+      kind: "lancer",
+      shape: "pincer",
+      count: 6,
+      center: -30,
+      spread: 510,
+    };
+    const waveS4_6: Wave = {
+      tick: 1260,
+      kind: "drone",
+      shape: "vee",
+      count: 8,
+      center: 240,
+      spread: 44,
+    };
+    const waveS4_7: Wave = {
+      tick: 1560,
+      kind: "dart",
+      shape: "line",
+      count: 8,
+      center: 240,
+      spread: 64,
+    };
+    const waveS5_1: Wave = {
+      tick: 60,
+      kind: "turret",
+      shape: "line",
+      count: 3,
+      center: 240,
+      spread: 64,
+    };
+    const waveS5_2: Wave = {
+      tick: 180,
+      kind: "lancer",
+      shape: "pincer",
+      count: 6,
+      center: -30,
+      spread: 510,
+    };
+    const waveS5_3: Wave = {
+      tick: 540,
+      kind: "dart",
+      shape: "column",
+      count: 6,
+      center: 120,
+      spread: 0,
+    };
+    const waveS5_4: Wave = {
+      tick: 540,
+      kind: "dart",
+      shape: "column",
+      count: 6,
+      center: 360,
+      spread: 0,
+    };
+    const waveS5_5: Wave = {
+      tick: 900,
+      kind: "drone",
+      shape: "vee",
+      count: 9,
+      center: 240,
+      spread: 44,
+    };
+    const waveS5_6: Wave = {
+      tick: 1020,
+      kind: "turret",
+      shape: "line",
+      count: 2,
+      center: 240,
+      spread: 64,
+    };
+    const waveS5_7: Wave = {
+      tick: 1320,
+      kind: "lancer",
+      shape: "pincer",
+      count: 8,
+      center: -30,
+      spread: 510,
+    };
+    const waveS5_8: Wave = {
+      tick: 1560,
+      kind: "dart",
+      shape: "vee",
+      count: 8,
+      center: 240,
+      spread: 44,
+    };
     const t = this.now - this.sectorStart;
-    let n = 0;
     if (this.sector === 0) {
       // sector 1, wave 1: four drones in a line
-      for (let i = 0; i < 4; i++) {
-        if (t === 60) {
-          const x = 240 + (i - 1.5) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS1_1);
       // sector 1, wave 2: five drones in a vee
-      for (let i = 0; i < 5; i++) {
-        if (t === 360 + Math.abs(i - 2) * 10) {
-          const x = 168 + (i - 2) * 44;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS1_2);
       // sector 1, wave 3: five drones in a vee
-      for (let i = 0; i < 5; i++) {
-        if (t === 660 + Math.abs(i - 2) * 10) {
-          const x = 312 + (i - 2) * 44;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS1_3);
       // sector 1, wave 4: six drones in a line
-      for (let i = 0; i < 6; i++) {
-        if (t === 960) {
-          const x = 240 + (i - 2.5) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS1_4);
       // sector 1, wave 5: four drones in a column
-      for (let i = 0; i < 4; i++) {
-        if (t === 1200 + i * 24) {
-          const x = 120;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS1_5);
       // sector 1, wave 6: four drones in a column
-      for (let i = 0; i < 4; i++) {
-        if (t === 1260 + i * 24) {
-          const x = 360;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS1_6);
     } else if (this.sector === 1) {
       // sector 2, wave 1: six drones in a vee
-      for (let i = 0; i < 6; i++) {
-        if (t === 60 + Math.abs(i - 2.5) * 10) {
-          const x = 240 + (i - 2.5) * 44;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS2_1);
       // sector 2, wave 2: four darts in a line
-      for (let i = 0; i < 4; i++) {
-        if (t === 300) {
-          const x = 240 + (i - 1.5) * 64;
-          this.enemy1 = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemy1.dropChance = 0.015;
-          this.enemies.push(this.enemy1);
-        }
-      }
+      this.createWave(t, waveS2_2);
       // sector 2, wave 3: five darts in a column
-      for (let i = 0; i < 5; i++) {
-        if (t === 600 + i * 24) {
-          const x = 144;
-          this.enemy2 = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemy2.dropChance = 0.015;
-          this.enemies.push(this.enemy2);
-        }
-      }
+      this.createWave(t, waveS2_3);
       // sector 2, wave 4: five darts in a column
-      for (let i = 0; i < 5; i++) {
-        if (t === 720 + i * 24) {
-          const x = 336;
-          this.enemy3 = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemy2.dropChance = 0.015;
-          this.enemies.push(this.enemy3);
-        }
-      }
+      this.createWave(t, waveS2_4);
       // sector 2, wave 5: seven drones in a line
-      for (let i = 0; i < 7; i++) {
-        if (t === 1020) {
-          const x = 240 + (i - 3) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS2_5);
       // sector 2, wave 6: five darts in a vee
-      for (let i = 0; i < 5; i++) {
-        if (t === 1140 + Math.abs(i - 2) * 10) {
-          const x = 240 + (i - 2) * 44;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS2_6);
       // sector 2, wave 7: six darts in a line
-      for (let i = 0; i < 6; i++) {
-        if (t === 1440) {
-          const x = 240 + (i - 2.5) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS2_7);
     } else if (this.sector === 2) {
       // sector 3, wave 1: one turrets in a line
-      for (let i = 0; i < 1; i++) {
-        if (t === 60) {
-          const x = 240 + (i - 0) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_1);
       // sector 3, wave 2: six drones in a vee
-      for (let i = 0; i < 6; i++) {
-        if (t === 240 + Math.abs(i - 2.5) * 10) {
-          const x = 240 + (i - 2.5) * 44;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_2);
       // sector 3, wave 3: two turrets in a line
-      for (let i = 0; i < 2; i++) {
-        if (t === 540) {
-          const x = 240 + (i - 0.5) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_3);
       // sector 3, wave 4: six darts in a column
-      for (let i = 0; i < 6; i++) {
-        if (t === 840 + i * 24) {
-          const x = 240;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_4);
       // sector 3, wave 5: two turrets in a line
-      for (let i = 0; i < 2; i++) {
-        if (t === 1080) {
-          const x = 240 + (i - 0.5) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_5);
       // sector 3, wave 6: six drones in a line
-      for (let i = 0; i < 6; i++) {
-        if (t === 1140) {
-          const x = 240 + (i - 2.5) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_6);
       // sector 3, wave 7: pair of turrets to close out the sector
-      for (let i = 0; i < 3; i++) {
-        if (t === 1500) {
-          const x = 240 + (i - 1) * 64;
-          const enemy = new ShmupPrefabSprite(
-            this,
-            x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            x,
-            i % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(enemy);
-        }
-      }
+      this.createWave(t, waveS3_7);
     } else if (this.sector === 3) {
       /* sector 4 is sector 3 but faster */
       /* six lancers from both sides */
-      n = 0;
-      while (n < 4) {
-        if (t === 60 + Math.floor(n / 2) * 30) {
-          const spawn_x = n % 2 === 0 ? -30 : 510;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            70 + Math.floor(n / 2) * 50,
-            "lancer",
-            4,
-            250,
-            15,
-            0.06,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_1);
       /* dart x6 (vee) */
-      n = 0;
-      while (n < 6) {
-        if (t === 360 + Math.abs(n - 2.5) * 10) {
-          const spawn_x = 240 + (n - 2.5) * 44;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_2);
       /* lancer x6 (pincer) */
-      n = 0;
-      while (n < 6) {
-        if (t === 600 + Math.floor(n / 2) * 30) {
-          const spawn_x = n % 2 === 0 ? -30 : 510;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            70 + Math.floor(n / 2) * 50,
-            "lancer",
-            4,
-            250,
-            15,
-            0.06,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_3);
       /* turret x2 (line) */
-      n = 0;
-      while (n < 2) {
-        if (t === 780) {
-          const spawn_x = 240 + (n - 0.5) * 64;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_4);
       /* lancer x6 (pincer) */
-      n = 0;
-      while (n < 6) {
-        if (t === 1140 + Math.floor(n / 2) * 30) {
-          const spawn_x = n % 2 === 0 ? -30 : 510;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            70 + Math.floor(n / 2) * 50,
-            "lancer",
-            4,
-            250,
-            15,
-            0.06,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_5);
       /* drone x8 (vee) */
-      n = 0;
-      while (n < 8) {
-        if (t === 1260 + Math.abs(n - 3.5) * 10) {
-          const spawn_x = 240 + (n - 3.5) * 44;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_6);
       /* dart x8 (line) */
-      n = 0;
-      while (n < 8) {
-        if (t === 1560) {
-          const spawn_x = 240 + (n - 3.5) * 64;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS4_7);
     } else if (this.sector === 4) {
       /* turret x3 (line) */
-      n = 0;
-      while (n < 3) {
-        if (t === 60) {
-          const spawn_x = 240 + (n - 1) * 64;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_1);
       /* lancer x6 (pincer) */
-      n = 0;
-      while (n < 6) {
-        if (t === 180 + Math.floor(n / 2) * 30) {
-          const spawn_x = n % 2 === 0 ? -30 : 510;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            70 + Math.floor(n / 2) * 50,
-            "lancer",
-            4,
-            250,
-            15,
-            0.06,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_2);
       /* dart x6 (column) */
-      n = 0;
-      while (n < 6) {
-        if (t === 540 + n * 24) {
-          const spawn_x = 120;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_3);
       /* dart x6 (column) */
-      n = 0;
-      while (n < 6) {
-        if (t === 540 + n * 24) {
-          const spawn_x = 360;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_4);
       /* drone x9 (vee) */
-      n = 0;
-      while (n < 9) {
-        if (t === 900 + Math.abs(n - 4) * 10) {
-          const spawn_x = 240 + (n - 4) * 44;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "drone",
-            2,
-            100,
-            13,
-            0.015,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_5);
       /* turret x2 (line) */
-      n = 0;
-      while (n < 2) {
-        if (t === 1020) {
-          const spawn_x = 240 + (n - 0.5) * 64;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "turret",
-            12,
-            400,
-            19,
-            0.3,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_6);
       /* lancer x8 (pincer) */
-      n = 0;
-      while (n < 8) {
-        if (t === 1320 + Math.floor(n / 2) * 30) {
-          const spawn_x = n % 2 === 0 ? -30 : 510;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            70 + Math.floor(n / 2) * 50,
-            "lancer",
-            4,
-            250,
-            15,
-            0.06,
-            true,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_7);
       /* dart x8 (vee) */
-      n = 0;
-      while (n < 8) {
-        if (t === 1560 + Math.abs(n - 3.5) * 10) {
-          const spawn_x = 240 + (n - 3.5) * 44;
-          const new_enemy = new ShmupPrefabSprite(
-            this,
-            spawn_x,
-            -30,
-            "dart",
-            1,
-            150,
-            12,
-            0.015,
-            false,
-            false,
-            spawn_x,
-            n % 2 === 0 ? 1 : -1,
-          );
-          this.enemies.push(new_enemy);
-        }
-        n++;
-      }
+      this.createWave(t, waveS5_8);
     }
   }
 
-  private createWave(t, wave): void {
+  private createWave(t: number, wave: Wave): void {
     for (let i = 0; i < wave.count; i++) {
       let tickCheck: number = -1;
       let x: number = 0;
@@ -1346,7 +884,7 @@ export class GameScene extends Phaser.Scene implements Arena {
           break;
         }
       }
-      const enemy1 = new ShmupPrefabSprite(
+      const enemy = new ShmupPrefabSprite(
         this,
         x,
         y,
@@ -1360,7 +898,7 @@ export class GameScene extends Phaser.Scene implements Arena {
         x,
         i % 2 === 0 ? 1 : -1,
       );
-      this.enemies.push(this.enemy1);
+      this.enemies.push(enemy);
     }
   }
 
