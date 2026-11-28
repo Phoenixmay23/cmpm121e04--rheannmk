@@ -33,6 +33,15 @@ const WARP_AT = 9;
 const CREDITS_AT = 11;
 const RETURN_AT = 18;
 
+interface Wave {
+  tick: number;
+  kind: string;
+  shape: string;
+  count: number;
+  center: number;
+  spread: number;
+}
+
 /**
  * The whole game. mode is one of "title", "play", "attract" or "cutscene";
  * switching modes fades out and restarts this scene in the new mode.
@@ -437,7 +446,49 @@ export class GameScene extends Phaser.Scene implements Arena {
     }
   }
 
+  //waves data needed by createWave() calls
+
   private updateProgression(): void {
+    const waveS1: Wave = {
+      tick: 60,
+      kind: "drone",
+      shape: "line",
+      count: 4,
+      center: 240,
+      spread: 64,
+    };
+    const waveS2: Wave = {
+      tick: 360 + Math.abs(i - 2) * 10,
+      kind: "drone",
+      shape: "vee",
+      count: 5,
+      center: 168,
+      spread: 44,
+    };
+    const waveS3: Wave = {
+      tick: 660 + Math.abs(i - 2) * 10,
+      kind: "drone",
+      shape: "vee",
+      count: 5,
+      center: 312,
+      spread: 312,
+    };
+    const waveS4: Wave = {
+      tick: 960,
+      kind: "drone",
+      shape: "line",
+      count: 6,
+      center: 240,
+      spread: 64,
+    };
+    const waveS5: Wave = {
+      tick: 1200 + i * 24,
+      kind: "drone",
+      shape: "column",
+      count: 4,
+      center: 120,
+      spread: 0,
+    };
     const t = this.now - this.sectorStart;
     let n = 0;
     if (this.sector === 0) {
@@ -1214,6 +1265,102 @@ export class GameScene extends Phaser.Scene implements Arena {
         }
         n++;
       }
+    }
+  }
+
+  private createWave(t, wave): void {
+    for (let i = 0; i < wave.count; i++) {
+      let tickCheck: number = -1;
+      let x: number = 0;
+      let y: number = 0;
+      let hp: number = 0;
+      let score: number = 0;
+      let radius: number = 0;
+      let dropChance: number = 0;
+      let canShoot: boolean = false;
+      switch (wave.shape) {
+        case "line":
+          tickCheck = wave.tick;
+          if (t !== tickCheck) {
+            continue;
+          }
+          x = wave.center + (i - ((wave.count - 1) / 2)) * wave.spread;
+          y = -30;
+          break;
+        case "vee":
+          tickCheck = wave.tick + Math.abs(i - ((wave.count / 2) - 0.5)) * 10;
+          if (t !== tickCheck) {
+            continue;
+          }
+          x = wave.center + (i - ((wave.count - 1) / 2)) * wave.spread;
+          y = -30;
+          break;
+        case "column":
+          tickCheck = wave.tick + i * 24;
+          if (t !== tickCheck) {
+            continue;
+          }
+          x = wave.center;
+          y = -30;
+          break;
+        case "pincer":
+          tickCheck = wave.tick + Math.floor(i / 2) * 30;
+          if (t !== tickCheck) {
+            continue;
+          }
+          x = i % 2 === 0 ? -30 : 510;
+          y = 70 + Math.floor(i / 2) * 50;
+          break;
+      }
+      switch (wave.kind) {
+        case "drone": {
+          hp = 2;
+          score = 100;
+          radius = 13;
+          dropChance = 0.015;
+          canShoot = true;
+          break;
+        }
+        case "dart": {
+          hp = 1;
+          score = 150;
+          radius = 12;
+          dropChance = 0.015;
+          canShoot = false;
+          break;
+        }
+        case "turret": {
+          hp = 12;
+          score = 400;
+          radius = 19;
+          dropChance = 0.3;
+          canShoot = true;
+          break;
+        }
+        case "lancer": {
+          hp = 4;
+          score = 250;
+          radius = 15;
+          dropChance = 0.06;
+          canShoot = true;
+          break;
+        }
+      }
+      const enemy1 = new ShmupPrefabSprite(
+        this,
+        x,
+        y,
+        wave.kind,
+        hp,
+        score,
+        radius,
+        dropChance,
+        canShoot,
+        false,
+        x,
+        i % 2 === 0 ? 1 : -1,
+      );
+      this.enemies.push(this.enemy1);
     }
   }
 
