@@ -26,7 +26,6 @@ export class ShmupPrefabSprite extends Actor {
     radius: number,
     public dropChance: number,
     public canShoot: boolean,
-    public isPickup: boolean,
     public homeX: number,
     public side: number,
   ) {
@@ -109,7 +108,6 @@ export class ShmupPrefabSprite extends Actor {
 
   /** Returns true when this hit destroys the prefab. */
   takeDamage(amount: number): boolean {
-    if (this.isPickup) return false;
     this.hp -= amount;
     this.flash = 3;
     return this.hp <= 0;
@@ -131,7 +129,6 @@ export class ShmupBoss extends ShmupPrefabSprite {
       46,
       0,
       true,
-      false,
       WIDTH / 2,
       1,
     );
@@ -209,7 +206,7 @@ export class ShmupBoss extends ShmupPrefabSprite {
 
 export class ShmupPowerUp extends ShmupPrefabSprite {
   constructor(scene: Phaser.Scene, x: number, y: number, kind) {
-    super(scene, x, y, kind, 0, 0, 14, 0, false, true, x, 1);
+    super(scene, x, y, kind, 0, 0, 14, 0, false, x, 1);
   }
 
   override step(): void {

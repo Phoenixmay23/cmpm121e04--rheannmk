@@ -340,7 +340,6 @@ export class GameScene extends Phaser.Scene implements Arena {
         13,
         0.015,
         true,
-        false,
         x,
         x < WIDTH / 2 ? 1 : -1,
       ),
@@ -894,7 +893,6 @@ export class GameScene extends Phaser.Scene implements Arena {
         radius,
         dropChance,
         canShoot,
-        false,
         x,
         i % 2 === 0 ? 1 : -1,
       );
