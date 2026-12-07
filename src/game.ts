@@ -7,7 +7,16 @@ import {
   Player,
   WIDTH,
 } from "./actors.ts";
-import { ShmupBoss, ShmupPowerUp, ShmupPrefabSprite } from "./prefab.ts";
+import {
+  dart,
+  drone,
+  type Kind,
+  lancer,
+  ShmupBoss,
+  ShmupPowerUp,
+  ShmupPrefabSprite,
+  turret,
+} from "./prefab.ts";
 import type { Hud } from "./hud.ts";
 import type { LaunchOptions } from "./main.ts";
 import { AutoPilot, KeyboardPilot, type Pilot } from "./pilots.ts";
@@ -35,7 +44,7 @@ const RETURN_AT = 18;
 
 interface Wave {
   tick: number;
-  kind: string;
+  kind: Kind;
   shape: string;
   count: number;
   center: number;
@@ -334,12 +343,7 @@ export class GameScene extends Phaser.Scene implements Arena {
         this,
         x,
         y,
-        "drone",
-        2,
-        100,
-        13,
-        0.015,
-        true,
+        drone,
         x,
         x < WIDTH / 2 ? 1 : -1,
       ),
@@ -447,7 +451,7 @@ export class GameScene extends Phaser.Scene implements Arena {
   private updateProgression(): void {
     const waveS1_1: Wave = {
       tick: 60,
-      kind: "drone",
+      kind: drone,
       shape: "line",
       count: 4,
       center: 240,
@@ -455,7 +459,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS1_2: Wave = {
       tick: 360,
-      kind: "drone",
+      kind: drone,
       shape: "vee",
       count: 5,
       center: 168,
@@ -463,7 +467,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS1_3: Wave = {
       tick: 660,
-      kind: "drone",
+      kind: drone,
       shape: "vee",
       count: 5,
       center: 312,
@@ -471,7 +475,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS1_4: Wave = {
       tick: 960,
-      kind: "drone",
+      kind: drone,
       shape: "line",
       count: 6,
       center: 240,
@@ -479,7 +483,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS1_5: Wave = {
       tick: 1200,
-      kind: "drone",
+      kind: drone,
       shape: "column",
       count: 4,
       center: 120,
@@ -487,7 +491,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS1_6: Wave = {
       tick: 1260,
-      kind: "drone",
+      kind: drone,
       shape: "column",
       count: 4,
       center: 360,
@@ -495,7 +499,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_1: Wave = {
       tick: 60,
-      kind: "drone",
+      kind: drone,
       shape: "vee",
       count: 6,
       center: 240,
@@ -503,7 +507,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_2: Wave = {
       tick: 300,
-      kind: "dart",
+      kind: dart,
       shape: "line",
       count: 4,
       center: 240,
@@ -511,7 +515,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_3: Wave = {
       tick: 600,
-      kind: "dart",
+      kind: dart,
       shape: "column",
       count: 5,
       center: 144,
@@ -519,7 +523,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_4: Wave = {
       tick: 720,
-      kind: "dart",
+      kind: dart,
       shape: "column",
       count: 5,
       center: 336,
@@ -527,7 +531,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_5: Wave = {
       tick: 1020,
-      kind: "drone",
+      kind: drone,
       shape: "line",
       count: 7,
       center: 240,
@@ -535,7 +539,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_6: Wave = {
       tick: 1140,
-      kind: "dart",
+      kind: dart,
       shape: "vee",
       count: 5,
       center: 240,
@@ -543,7 +547,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS2_7: Wave = {
       tick: 1440,
-      kind: "dart",
+      kind: dart,
       shape: "line",
       count: 6,
       center: 240,
@@ -551,7 +555,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_1: Wave = {
       tick: 60,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 1,
       center: 240,
@@ -559,7 +563,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_2: Wave = {
       tick: 240,
-      kind: "drone",
+      kind: drone,
       shape: "vee",
       count: 6,
       center: 240,
@@ -567,7 +571,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_3: Wave = {
       tick: 540,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 2,
       center: 240,
@@ -575,7 +579,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_4: Wave = {
       tick: 840,
-      kind: "dart",
+      kind: dart,
       shape: "column",
       count: 6,
       center: 240,
@@ -583,7 +587,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_5: Wave = {
       tick: 1080,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 2,
       center: 240,
@@ -591,7 +595,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_6: Wave = {
       tick: 1140,
-      kind: "drone",
+      kind: drone,
       shape: "line",
       count: 6,
       center: 240,
@@ -599,7 +603,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS3_7: Wave = {
       tick: 1500,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 3,
       center: 240,
@@ -607,7 +611,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_1: Wave = {
       tick: 60,
-      kind: "lancer",
+      kind: lancer,
       shape: "pincer",
       count: 4,
       center: -30,
@@ -615,7 +619,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_2: Wave = {
       tick: 360,
-      kind: "dart",
+      kind: dart,
       shape: "vee",
       count: 6,
       center: 240,
@@ -623,7 +627,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_3: Wave = {
       tick: 600,
-      kind: "lancer",
+      kind: lancer,
       shape: "pincer",
       count: 6,
       center: -30,
@@ -631,7 +635,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_4: Wave = {
       tick: 780,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 2,
       center: 240,
@@ -639,7 +643,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_5: Wave = {
       tick: 1140,
-      kind: "lancer",
+      kind: lancer,
       shape: "pincer",
       count: 6,
       center: -30,
@@ -647,7 +651,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_6: Wave = {
       tick: 1260,
-      kind: "drone",
+      kind: drone,
       shape: "vee",
       count: 8,
       center: 240,
@@ -655,7 +659,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS4_7: Wave = {
       tick: 1560,
-      kind: "dart",
+      kind: dart,
       shape: "line",
       count: 8,
       center: 240,
@@ -663,7 +667,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_1: Wave = {
       tick: 60,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 3,
       center: 240,
@@ -671,7 +675,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_2: Wave = {
       tick: 180,
-      kind: "lancer",
+      kind: lancer,
       shape: "pincer",
       count: 6,
       center: -30,
@@ -679,7 +683,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_3: Wave = {
       tick: 540,
-      kind: "dart",
+      kind: dart,
       shape: "column",
       count: 6,
       center: 120,
@@ -687,7 +691,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_4: Wave = {
       tick: 540,
-      kind: "dart",
+      kind: dart,
       shape: "column",
       count: 6,
       center: 360,
@@ -695,7 +699,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_5: Wave = {
       tick: 900,
-      kind: "drone",
+      kind: drone,
       shape: "vee",
       count: 9,
       center: 240,
@@ -703,7 +707,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_6: Wave = {
       tick: 1020,
-      kind: "turret",
+      kind: turret,
       shape: "line",
       count: 2,
       center: 240,
@@ -711,7 +715,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_7: Wave = {
       tick: 1320,
-      kind: "lancer",
+      kind: lancer,
       shape: "pincer",
       count: 8,
       center: -30,
@@ -719,7 +723,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     };
     const waveS5_8: Wave = {
       tick: 1560,
-      kind: "dart",
+      kind: dart,
       shape: "vee",
       count: 8,
       center: 240,
@@ -810,11 +814,6 @@ export class GameScene extends Phaser.Scene implements Arena {
       let tickCheck: number = -1;
       let x: number = 0;
       let y: number = 0;
-      let hp: number = 0;
-      let score: number = 0;
-      let radius: number = 0;
-      let dropChance: number = 0;
-      let canShoot: boolean = false;
       switch (wave.shape) {
         case "line":
           tickCheck = wave.tick;
@@ -849,50 +848,11 @@ export class GameScene extends Phaser.Scene implements Arena {
           y = 70 + Math.floor(i / 2) * 50;
           break;
       }
-      switch (wave.kind) {
-        case "drone": {
-          hp = 2;
-          score = 100;
-          radius = 13;
-          dropChance = 0.015;
-          canShoot = true;
-          break;
-        }
-        case "dart": {
-          hp = 1;
-          score = 150;
-          radius = 12;
-          dropChance = 0.015;
-          canShoot = false;
-          break;
-        }
-        case "turret": {
-          hp = 12;
-          score = 400;
-          radius = 19;
-          dropChance = 0.3;
-          canShoot = true;
-          break;
-        }
-        case "lancer": {
-          hp = 4;
-          score = 250;
-          radius = 15;
-          dropChance = 0.06;
-          canShoot = true;
-          break;
-        }
-      }
       const enemy = new ShmupPrefabSprite(
         this,
         x,
         y,
         wave.kind,
-        hp,
-        score,
-        radius,
-        dropChance,
-        canShoot,
         x,
         i % 2 === 0 ? 1 : -1,
       );
@@ -933,7 +893,7 @@ export class GameScene extends Phaser.Scene implements Arena {
     for (const pickup of this.pickups) {
       if (pickup.active && pickup.touches(this.player)) {
         pickup.setActive(false);
-        this.player.collect(pickup.kind);
+        this.player.collect(pickup.kind.name);
         play(this, "pickup", 0.6);
         this.burst(pickup.x, pickup.y, 14, TINTS.player);
       }
@@ -942,14 +902,14 @@ export class GameScene extends Phaser.Scene implements Arena {
 
   private destroyEnemy(enemy: ShmupPrefabSprite): void {
     enemy.setActive(false);
-    this.run.score += enemy.score;
+    this.run.score += enemy.kind.score;
     this.run.kills++;
     if (enemy === this.boss) {
       this.defeatBoss(this.boss);
       return;
     }
     this.explode(enemy.x, enemy.y, 1);
-    if (this.rng.chance(enemy.dropChance)) {
+    if (this.rng.chance(enemy.kind.dropChance)) {
       const kind = this.player.power < 3 && this.rng.chance(0.5)
         ? "spread"
         : "shield";

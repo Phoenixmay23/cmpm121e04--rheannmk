@@ -5,6 +5,51 @@ function aim(from: { x: number; y: number }, arena: Arena): number {
   return Math.atan2(arena.player.y - from.y, arena.player.x - from.x);
 }
 
+//interface for Kind
+export interface Kind {
+  name: string;
+  hp: number;
+  score: number;
+  radius: number;
+  dropChance: number;
+  canShoot: boolean;
+}
+
+export const drone: Kind = {
+  name: "drone",
+  hp: 2,
+  score: 100,
+  radius: 13,
+  dropChance: 0.015,
+  canShoot: true,
+};
+
+export const dart: Kind = {
+  name: "dart",
+  hp: 1,
+  score: 150,
+  radius: 12,
+  dropChance: 0.015,
+  canShoot: false,
+};
+
+export const turret: Kind = {
+  name: "turret",
+  hp: 12,
+  score: 400,
+  radius: 19,
+  dropChance: 0.3,
+  canShoot: true,
+};
+
+export const lancer: Kind = {
+  name: "lancer",
+  hp: 4,
+  score: 250,
+  radius: 15,
+  dropChance: 0.06,
+  canShoot: true,
+};
 /**
  * Base class for everything the player can shoot or pick up: enemies, the
  * boss and power-ups. kind is the prefab's name and also its texture key.
@@ -20,17 +65,12 @@ export class ShmupPrefabSprite extends Actor {
     scene: Phaser.Scene,
     x: number,
     y: number,
-    public kind: string,
-    public hp: number,
-    public score: number,
-    radius: number,
-    public dropChance: number,
-    public canShoot: boolean,
+    public kind: Kind,
     public homeX: number,
     public side: number,
   ) {
-    super(scene, x, y, kind, radius);
-    this.maxHp = hp;
+    super(scene, x, y, kind.name, kind.radius);
+    this.maxHp = kind.hp;
   }
 
   step(arena: Arena): void {
@@ -39,7 +79,7 @@ export class ShmupPrefabSprite extends Actor {
     this.moveByKind(arena);
     this.vx = this.x - x;
     this.vy = this.y - y;
-    if (this.canShoot) this.fireWeapon(arena);
+    if (this.kind.canShoot) this.fireWeapon(arena);
     this.flash = Math.max(0, this.flash - 1);
     if (this.flash > 0) {
       this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
@@ -47,7 +87,7 @@ export class ShmupPrefabSprite extends Actor {
   }
 
   moveByKind(arena: Arena): void {
-    switch (this.kind) {
+    switch (this.kind.name) {
       case "drone":
         this.y += 1.5;
         this.x = this.homeX + Math.sin(this.age * 0.045) * 46 * this.side;
@@ -78,7 +118,7 @@ export class ShmupPrefabSprite extends Actor {
 
   // Every enemy fires here; darts fire as they dive.
   fireWeapon(arena: Arena): void {
-    switch (this.kind) {
+    switch (this.kind.name) {
       case "drone":
         if (this.age % 100 !== 60 || !arena.rng.chance(0.35)) return;
         arena.fire(this.x, this.y, aim(this, arena), 2.4);
@@ -99,7 +139,7 @@ export class ShmupPrefabSprite extends Actor {
   }
 
   get fraction(): number {
-    return this.hp / this.maxHp;
+    return this.kind.hp / this.maxHp;
   }
 
   phase(): number {
@@ -108,9 +148,9 @@ export class ShmupPrefabSprite extends Actor {
 
   /** Returns true when this hit destroys the prefab. */
   takeDamage(amount: number): boolean {
-    this.hp -= amount;
+    this.kind.hp -= amount;
     this.flash = 3;
-    return this.hp <= 0;
+    return this.kind.hp <= 0;
   }
 }
 
@@ -123,12 +163,14 @@ export class ShmupBoss extends ShmupPrefabSprite {
       scene,
       WIDTH / 2,
       -90,
-      "boss",
-      900,
-      10000,
-      46,
-      0,
-      true,
+      {
+        name: "boss",
+        hp: 900,
+        score: 10000,
+        radius: 46,
+        dropChance: 0,
+        canShoot: true,
+      },
       WIDTH / 2,
       1,
     );
@@ -206,7 +248,7 @@ export class ShmupBoss extends ShmupPrefabSprite {
 
 export class ShmupPowerUp extends ShmupPrefabSprite {
   constructor(scene: Phaser.Scene, x: number, y: number, kind) {
-    super(scene, x, y, kind, 0, 0, 14, 0, false, x, 1);
+    super(scene, x, y, kind, x, 1);
   }
 
   override step(): void {
