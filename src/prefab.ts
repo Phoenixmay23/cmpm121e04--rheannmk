@@ -116,7 +116,7 @@ export class ShmupPrefabSprite extends Actor {
     }
   }
 
-  // Every enemy fires here; darts fire as they dive.
+  // drone, turret and lancer enemies fires here;
   fireWeapon(arena: Arena): void {
     switch (this.kind.name) {
       case "drone":
