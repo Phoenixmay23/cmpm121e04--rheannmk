@@ -11,13 +11,24 @@
   --og-pink: #ff5ea8;
   --og-cyan: #5ef2ff;
   --og-boss-salmon: #ff4d6d;
+  --font-style: Orbitron, "Trebuchet MS", sans-serif;
+  --small-radius: 2px;
+  --big-radius: 10px;
+  --small-gap: 6px;
+  --medium-gap: 10px;
+  --large-gap: 14px;
+  --pip-width: 22px;
+  --screen-width: 480px;
+  --canvas-width: 100%;
+  --boxshadow: 0 0 24px rgba(94, 242, 255, 0.15), inset 0 0 18px rgba(94, 242,
+    255, 0.08);
 }
 body {
   margin: 0;
   min-height: 100vh;
   display: grid;
   place-content: center;
-  gap: 14px;
+  gap: var(--large-gap);
   background: radial-gradient(ellipse at 50% 30%, #1a0f3a, #04020c 70%);
   color: var(--og-text-blue);
   font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -34,13 +45,12 @@ body {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 14px;
+  gap: var(--large-gap);
   padding: 14px;
   border: 1px solid rgba(94, 242, 255, 0.35);
-  border-radius: 10px;
+  border-radius: var(--big-radius);
   background: rgba(14, 10, 34, 0.86);
-  box-shadow: 0 0 24px rgba(94, 242, 255, 0.15), inset 0 0 18px rgba(94, 242,
-    255, 0.08);
+  box-shadow: var(--boxshadow);
   transition: opacity 400ms, transform 400ms;
 }
 
@@ -63,7 +73,7 @@ body {
 
 h2 {
   margin: 0 0 4px;
-  font: 600 11px/1 Orbitron, "Trebuchet MS", sans-serif;
+  font: 600 11px/1 var(--font-style);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--og-text-bluegray);
@@ -83,7 +93,7 @@ output {
 .pips,
 .cells {
   display: flex;
-  gap: 6px;
+  gap: var(--small-gap);
 }
 
 .pip,
@@ -96,7 +106,7 @@ output {
 
 .pip {
   color: var(--og-pink);
-  width: 22px;
+  width: var(--pip-width);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   background: currentColor;
 }
@@ -104,7 +114,7 @@ output {
 .cell {
   color: var(--og-yellow);
   flex: 1;
-  border-radius: 2;
+  border-radius: var(--small-radius);
 }
 
 .pip.lit,
@@ -122,10 +132,10 @@ output {
   margin: 0;
   padding: 4px 8px;
   border: 1px solid var(--og-yellow);
-  border-radius: 10px;
+  border-radius: var(--big-radius);
   color: var(--og-yellow);
   text-align: center;
-  font: 600 11px/1.4 Orbitron, "Trebuchet MS", sans-serif;
+  font: 600 11px/1.4 var(--font-style);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   animation: blink 1.2s steps(2) infinite;
@@ -137,18 +147,17 @@ output {
 
 .screen {
   position: relative;
-  width: 480px;
+  width: var(--screen-width);
   height: 640px;
-  border-radius: 10px;
+  border-radius: var(--big-radius);
   overflow: hidden;
-  box-shadow: 0 0 0 2px rgba(94, 242, 255, 0.35), 0 0 40px rgba(94, 242, 255,
-    0.2);
+  box-shadow: var(--boxshadow);
 }
 
 #game,
 #game canvas {
   display: block;
-  width: 100%;
+  width: var(--canvas-width);
   height: 100%;
 }
 
@@ -157,13 +166,13 @@ output {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: var(--medium-gap);
 }
 
 .stop {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--medium-gap);
   font-size: 12px;
   color: var(--og-text-bluegray);
 }
@@ -200,7 +209,7 @@ output {
 .boss-meter {
   height: 10px;
   border: 1px solid currentColor;
-  border-radius: 2px;
+  border-radius: var(--small-radius);
 }
 
 #boss-fill {
@@ -219,7 +228,7 @@ output {
   position: absolute;
   inset: 22% -6% auto;
   display: grid;
-  gap: 6px;
+  gap: var(--small-gap);
   padding: 14px;
   text-align: center;
   background: linear-gradient(90deg, transparent, rgba(14, 10, 34, 0.9) 20% 80%,
@@ -234,7 +243,7 @@ output {
 }
 
 .banner strong {
-  font: 700 26px/1.1 Orbitron, "Trebuchet MS", sans-serif;
+  font: 700 26px/1.1 var(--font-style);
   letter-spacing: 0.12em;
   color: var(--og-yellow);
   text-shadow: 0 0 6px currentColor, 0 0 18px currentColor;
